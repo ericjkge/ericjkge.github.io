@@ -42,19 +42,56 @@
       </section>
 
       <section>
-        <h2>Projects</h2>
-        <article class="entry">
-          <h3><a href="papers/selective-planning.pdf">Selective Planning with Latent World Models for Robot Manipulation</a></h3>
-          <p class="venue">
-            MIT 6.4212 (Fall 2026) · <a href="papers/selective-planning.pdf">Paper</a> / <a href="https://github.com/ericjkge/adaptive-manipulation">Code</a>
-          </p>
-        </article>
-        <article class="entry">
-          <h3><a href="papers/vla-harm-probes.pdf">Monitoring Harm in Vision-Language-Action Models with Activation Probes</a></h3>
-          <p class="venue">
-            Harvard CS 2881R (Fall 2026) · <a href="papers/vla-harm-probes.pdf">Paper</a> / <a href="https://github.com/ericjkge/vla-probes">Code</a>
-          </p>
-        </article>
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true">Projects</button>
+          <button role="tab" id="tab-coursework" aria-controls="panel-coursework" aria-selected="false">Coursework</button>
+        </div>
+
+        <div class="panels">
+          <div class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+            <article class="entry">
+              <h3><a href="papers/selective-planning.pdf">Selective Planning with Latent World Models for Robot Manipulation</a></h3>
+              <p class="venue">
+                MIT 6.4212 (Fall 2026) · <a href="papers/selective-planning.pdf">Paper</a> / <a href="https://github.com/ericjkge/adaptive-manipulation">Code</a>
+              </p>
+            </article>
+            <article class="entry">
+              <h3><a href="papers/vla-harm-probes.pdf">Monitoring Harm in Vision-Language-Action Models with Activation Probes</a></h3>
+              <p class="venue">
+                Harvard CS 2881R (Fall 2026) · <a href="papers/vla-harm-probes.pdf">Paper</a> / <a href="https://github.com/ericjkge/vla-probes">Code</a>
+              </p>
+            </article>
+          </div>
+
+          <div class="panel" id="panel-coursework" role="tabpanel" aria-labelledby="tab-coursework">
+            <div class="course-groups">
+              <div>
+                <h3 class="course-group">AI, ML &amp; Robotics</h3>
+                <ul class="courses">
+                  <li><span class="course-name">Robotic Manipulation</span> <span class="course-meta">MIT 6.4212</span></li>
+                  <li><span class="course-name">Quantitative Methods for NLP</span> <span class="course-meta">MIT 6.8610</span></li>
+                  <li><span class="course-name">AI Alignment and Safety</span> <span class="course-meta">CS 2881R</span></li>
+                  <li><span class="course-name">Reinforcement Learning</span> <span class="course-meta">CS 1840</span></li>
+                  <li><span class="course-name">Machine Learning</span> <span class="course-meta">MIT 6.3900</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="course-group">Systems &amp; Theory</h3>
+                <ul class="courses">
+                  <li><span class="course-name">Distributed Computing</span> <span class="course-meta">CS 2620</span></li>
+                  <li><span class="course-name">Computing at Scale</span> <span class="course-meta">CS 2420</span></li>
+                  <li><span class="course-name">Data Structures and Algorithms</span> <span class="course-meta">CS 1240</span></li>
+                  <li><span class="course-name">Systems Programming</span> <span class="course-meta">CS 61</span></li>
+                </ul>
+                <h3 class="course-group">Math &amp; Statistics</h3>
+                <ul class="courses">
+                  <li><span class="course-name">Probability</span> <span class="course-meta">STAT 110</span></li>
+                  <li><span class="course-name">Differential Equations</span> <span class="course-meta">APMTH 105</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <footer>
@@ -84,5 +121,19 @@
         <p class="updated">Last updated December 2026</p>
       </footer>
     </main>
+    <script>
+      // Tabs: show one panel at a time. Without JavaScript, every panel stays visible.
+      const tabs = document.querySelectorAll('[role="tab"]');
+      function select(tab) {
+        for (const t of tabs) {
+          const selected = t === tab;
+          t.setAttribute("aria-selected", selected);
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !selected;
+        }
+      }
+      for (const tab of tabs) tab.addEventListener("click", () => select(tab));
+      select(tabs[0]);
+      document.querySelector(".panels").classList.add("stacked");
+    </script>
   </body>
 </html>

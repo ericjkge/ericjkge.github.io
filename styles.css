@@ -5,7 +5,7 @@
   --ink-muted: #63635e;
   --ink-faint: #a3a29d;
   --highlight: #f0efec;
-  --section-gap: 56px;
+  --section-gap: 48px;
   --portrait-size: 96px;
 }
 
@@ -41,8 +41,10 @@ a:hover {
   flex-direction: column;
   gap: var(--section-gap);
   max-width: 760px;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
-  padding: 48px 24px;
+  padding: 40px 24px 24px;
 }
 
 /* Intro */
@@ -90,6 +92,94 @@ section p + p {
   margin-top: 16px;
 }
 
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.tabs button {
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--ink-faint);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.tabs button:hover {
+  color: var(--ink-muted);
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.tabs button:focus-visible {
+  outline: 2px solid var(--ink-muted);
+  outline-offset: 3px;
+}
+
+/* Panels share one grid cell, so the section is always as tall as the tallest tab
+   and switching tabs never moves the footer. */
+.panels.stacked {
+  display: grid;
+}
+
+.panels.stacked > .panel {
+  grid-area: 1 / 1;
+}
+
+.panels.stacked > .panel[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+/* Coursework: two columns of grouped courses */
+.course-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+}
+
+.course-group {
+  margin: 0 0 8px;
+  color: var(--ink-faint);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.courses + .course-group {
+  margin-top: 14px;
+}
+
+.courses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.courses li {
+  line-height: 22px;
+}
+
+.courses li + li {
+  margin-top: 4px;
+}
+
+.course-name {
+  color: var(--ink);
+}
+
+.course-meta {
+  margin-left: 6px;
+  font-size: 14px;
+}
+
 /* Research entries */
 .entry + .entry {
   margin-top: 20px;
@@ -113,7 +203,11 @@ section p + p {
   color: var(--ink);
 }
 
-/* Footer */
+/* Footer: pinned to the bottom of the window, below the content on short screens */
+footer {
+  margin-top: auto;
+}
+
 .contact {
   display: flex;
   flex-wrap: wrap;
@@ -163,5 +257,13 @@ section p + p {
 
   .contact a {
     font-size: 14px;
+  }
+
+  .course-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .course-groups > div + div {
+    margin-top: 20px;
   }
 }
