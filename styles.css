@@ -5,7 +5,7 @@
   --ink-muted: #63635e;
   --ink-faint: #a3a29d;
   --highlight: #f0efec;
-  --section-gap: 88px;
+  --section-gap: 56px;
   --portrait-size: 96px;
 }
 
@@ -42,7 +42,7 @@ a:hover {
   gap: var(--section-gap);
   max-width: 760px;
   margin: 0 auto;
-  padding: var(--section-gap) 24px;
+  padding: 48px 24px;
 }
 
 /* Intro */
@@ -50,6 +50,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  margin-bottom: calc(32px - var(--section-gap)); /* sit closer to About than sections do to each other */
 }
 
 .portrait {
@@ -74,7 +75,7 @@ a:hover {
 
 /* Sections */
 h2 {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   color: var(--ink);
   font-size: 16px;
   font-weight: 500;
@@ -86,12 +87,12 @@ section p {
 }
 
 section p + p {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 /* Research entries */
 .entry + .entry {
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 .entry h3 {
@@ -147,7 +148,7 @@ section p + p {
 /* Mobile */
 @media (max-width: 767px) {
   :root {
-    --section-gap: 64px;
+    --section-gap: 48px;
     --portrait-size: 64px;
   }
 
